@@ -10,11 +10,10 @@ services:
       dockerfile: ./docker/golang.Dockerfile
     restart: "on-failure"
     ports:
-      - "3000:3000"
+      - "3131:3131"
     env_file:
       - src/.env
     volumes:
-      # Keep both volumes for media and queued attachments even with PostgreSQL.
-      # The entrypoint sets ownership for gowauser (uid 20001, gid 20000).
-      - ./storages:/app/storages
-      - ./statics:/app/statics
+      # Persist WhatsApp + chat DBs; entrypoint chowns for gowauser (uid 20001, gid 20000) on start.
+      - ./wp-storage:/app/storages
+      - ./wp-statics:/app/statics
